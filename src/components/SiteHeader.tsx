@@ -74,10 +74,10 @@ export function SiteHeader() {
 
         <div className="header-actions">
           <a href="#contact" className="btn-pill">
-            Request Call
+            Book Call
           </a>
           <a href="#contact" className="btn-rect">
-            Start Journey →
+            Start Project →
           </a>
           <button
             ref={toggleBtnRef}

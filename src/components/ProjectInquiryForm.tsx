@@ -117,7 +117,7 @@ export function ProjectInquiryForm({
   return (
     <form className="inquiry-form gsap-reveal" onSubmit={handleSubmit} noValidate>
       <div className="form-group">
-        <span className="form-label">1. Select Scope</span>
+        <span className="form-label">Scope</span>
         <div className="pill-select-group" role="group" aria-label="Select project scope">
           {SCOPES.map((scope) => (
             <label key={scope} className="pill-check">
@@ -126,14 +126,14 @@ export function ProjectInquiryForm({
                 checked={selectedScopes.includes(scope)}
                 onChange={() => onToggleScope(scope)}
               />
-              <span>{scope === "Digital Marketing Waitlist" ? "Marketing Waitlist" : scope}</span>
+              <span>{scope === "Digital Marketing Waitlist" ? "Marketing" : scope}</span>
             </label>
           ))}
         </div>
       </div>
 
       <div className="form-group">
-        <span className="form-label">2. Target Timeline</span>
+        <span className="form-label">Timeline</span>
         <div className="pill-select-group" role="radiogroup" aria-label="Select target timeline">
           {TIMELINES.map((item) => (
             <label key={item} className="pill-check">
@@ -151,7 +151,7 @@ export function ProjectInquiryForm({
 
       <div className="input-grid">
         <div className="field">
-          <label htmlFor="org-name">Company / Organisation *</label>
+          <label htmlFor="org-name">Company *</label>
           <input
             ref={orgRef}
             id="org-name"
@@ -160,7 +160,7 @@ export function ProjectInquiryForm({
             required
             aria-invalid={Boolean(errors.org)}
             aria-describedby={errors.org ? "org-error" : undefined}
-            placeholder="e.g. Vertex Labs"
+            placeholder="Vertex Labs"
             value={orgName}
             onChange={(e) => {
               setOrgName(e.target.value);
@@ -175,7 +175,7 @@ export function ProjectInquiryForm({
         </div>
 
         <div className="field">
-          <label htmlFor="work-email">Work Email *</label>
+          <label htmlFor="work-email">Email *</label>
           <input
             ref={emailRef}
             id="work-email"
@@ -199,16 +199,16 @@ export function ProjectInquiryForm({
         </div>
 
         <div className="field field--full">
-          <label htmlFor="project-brief">Project Brief &amp; Goals *</label>
+          <label htmlFor="project-brief">Brief *</label>
           <textarea
             ref={briefRef}
             id="project-brief"
             className={`ds-input ${errors.brief ? "is-invalid" : ""}`}
-            rows={4}
+            rows={3}
             required
             aria-invalid={Boolean(errors.brief)}
             aria-describedby={errors.brief ? "brief-error" : undefined}
-            placeholder="Describe what you are building, target platform, and key milestones."
+            placeholder="What are you building?"
             value={projectBrief}
             onChange={(e) => {
               setProjectBrief(e.target.value);
@@ -225,10 +225,10 @@ export function ProjectInquiryForm({
 
       <div className="form-actions">
         <button type="submit" className="btn-rect">
-          Dispatch Project Brief →
+          Send Brief →
         </button>
         <button type="button" className="btn-ghost" onClick={handleCopyBrief}>
-          {copied ? "Copied Brief ✓" : "Copy Formatted Brief"}
+          {copied ? "Copied ✓" : "Copy Brief"}
         </button>
       </div>
 

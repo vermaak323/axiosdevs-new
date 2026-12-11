@@ -15,55 +15,50 @@ interface PipelineNode {
 const NODES: PipelineNode[] = [
   {
     id: "strategy",
-    stage: "01 / ARCHITECTURE",
-    title: "System Mapping",
-    sub: "Domain model, IA & milestones",
-    deliverable: "Technical blueprint, conversion flows & phased delivery roadmap",
-    gate: "Zero ambiguous requirements before Sprint 01",
+    stage: "01",
+    title: "Strategy",
+    sub: "Scope & roadmap",
+    deliverable: "Architecture spec & sprint plan",
+    gate: "Clear scope",
   },
   {
     id: "tokens",
-    stage: "02 / DESIGN SYSTEM",
-    title: "Tokenized UI",
-    sub: "Color, type & motion primitives",
-    deliverable: "WCAG-audited component specs, typography scale & motion curves",
-    gate: "100% design-to-code token parity",
+    stage: "02",
+    title: "Design",
+    sub: "UI & tokens",
+    deliverable: "Design system & prototypes",
+    gate: "WCAG AA verified",
   },
   {
     id: "runtime",
-    stage: "03 / ENGINEERING",
-    title: "Edge & Native",
-    sub: "Next.js, React Native & Flutter",
-    deliverable: "Strict TypeScript modules, edge caching & 60fps mobile interactions",
-    gate: "Peer-reviewed PRs & automated CI checks",
+    stage: "03",
+    title: "Build",
+    sub: "Web & mobile",
+    deliverable: "Tested Next.js & mobile code",
+    gate: "Peer-reviewed CI",
   },
   {
     id: "telemetry",
-    stage: "04 / SCALE",
-    title: "Live Telemetry",
-    sub: "Core Web Vitals & iteration",
-    deliverable: "Real-user monitoring, funnel diagnostics & continuous optimization",
-    gate: "Sub-second LCP & 85% studio retention benchmark",
+    stage: "04",
+    title: "Launch",
+    sub: "Speed & scale",
+    deliverable: "Edge deploy & analytics",
+    gate: "85% retention target",
   },
 ];
 
 /**
- * Interactive system architecture pipeline diagram with animated data-flow rails.
+ * Interactive 4-stage delivery pipeline diagram.
  */
 export function ArchitectureDiagram() {
   const [activeId, setActiveId] = useState<string>(NODES[0].id);
   const activeNode = NODES.find((n) => n.id === activeId) ?? NODES[0];
 
   return (
-    <div className="diagram-panel gsap-reveal" aria-label="AxiosDevs System Architecture Diagram">
+    <div className="diagram-panel gsap-reveal" aria-label="Delivery Pipeline Diagram">
       <div className="diagram-header">
-        <div>
-          <span className="eyebrow" style={{ marginBottom: 4 }}>
-            Interactive System Diagram
-          </span>
-          <h3 className="ds-h3">End-to-End Delivery Pipeline</h3>
-        </div>
-        <span className="telemetry-pill">SELECT NODE TO INSPECT</span>
+        <h3 className="ds-h3">Delivery Pipeline</h3>
+        <span className="telemetry-pill">SELECT STAGE</span>
       </div>
 
       <div className="diagram-pipeline">
@@ -100,7 +95,7 @@ export function ArchitectureDiagram() {
             {activeNode.deliverable}
           </span>
           <span style={{ color: "var(--ds-color-text-9)", fontWeight: 700 }}>
-            Gate: {activeNode.gate}
+            {activeNode.gate}
           </span>
         </motion.div>
       </AnimatePresence>

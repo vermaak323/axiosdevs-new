@@ -48,13 +48,13 @@ export function AxiosDevsExperience() {
     <MotionConfig reducedMotion="user">
       <SmoothScrollAndGsap />
       <a className="skip-link" href="#main-content">
-        Skip to main content
+        Skip to content
       </a>
 
       <SiteHeader />
 
       <main id="main-content">
-        {/* 01 / HERO WITH THREE.JS SHADER WORLD (Immediate LCP Paint) */}
+        {/* 01 / HERO */}
         <section id="hero" className="hero">
           <ShaderWorldCanvas />
           <div className="hero-glow" aria-hidden="true" />
@@ -63,23 +63,23 @@ export function AxiosDevsExperience() {
             <div>
               <div className="status-badge">
                 <span className="status-dot" aria-hidden="true" />
-                <span>Quarterly Slots Open · Bhopal to Global</span>
+                <span>Accepting Projects · {STUDIO_CONTACT.location}</span>
               </div>
 
               <h1 className="ds-h1 hero-h1">
-                We Craft Digital <span className="font-accent accent-word">Legacies</span> That Perform At Scale
+                We Craft Digital <span className="font-accent accent-word">Legacies.</span>
               </h1>
 
               <p className="hero-subtitle">
-                {STUDIO_CONTACT.tagline} {STUDIO_CONTACT.brand} builds high-performance web applications, native-grade mobile apps, and conversion-focused UI/UX systems for ambitious companies.
+                {STUDIO_CONTACT.tagline} Bespoke web apps, mobile apps, and UI/UX.
               </p>
 
               <div className="hero-ctas">
                 <a href="#contact" className="btn-rect">
-                  Start Journey →
+                  Start Project →
                 </a>
-                <a href="#services" className="btn-ghost">
-                  Explore Capabilities
+                <a href="#architecture" className="btn-ghost">
+                  Our Work
                 </a>
               </div>
 
@@ -88,26 +88,26 @@ export function AxiosDevsExperience() {
                   <div className="stat-val">
                     85<span>%</span>
                   </div>
-                  <div className="stat-lbl">Client Retention Rate</div>
+                  <div className="stat-lbl">Retention</div>
                 </div>
                 <div>
                   <div className="stat-val">
                     100<span>%</span>
                   </div>
-                  <div className="stat-lbl">Bespoke Architecture</div>
+                  <div className="stat-lbl">Bespoke</div>
                 </div>
                 <div>
                   <div className="stat-val">
                     Q1<span>–Q4</span>
                   </div>
-                  <div className="stat-lbl">Limited Client Intake</div>
+                  <div className="stat-lbl">Intake</div>
                 </div>
               </div>
             </div>
 
-            <aside className="telemetry-card gsap-hero-aside" aria-label="Studio Engineering Telemetry">
+            <aside className="telemetry-card gsap-hero-aside" aria-label="Studio Stack">
               <div className="telemetry-top">
-                <span>STUDIO RUNTIME // AXIOSDEVS</span>
+                <span>AXIOSDEVS // STACK</span>
                 <span className="telemetry-pill">ZERO TEMPLATES</span>
               </div>
 
@@ -119,27 +119,27 @@ export function AxiosDevsExperience() {
 
               <div className="telemetry-rows">
                 <div className="telemetry-row">
-                  <strong>Web Architecture</strong>
-                  <span>Next.js · TypeScript · Edge</span>
+                  <strong>Web</strong>
+                  <span>Next.js · TypeScript</span>
                 </div>
                 <div className="telemetry-row">
-                  <strong>Mobile Engineering</strong>
+                  <strong>Mobile</strong>
                   <span>React Native · Flutter</span>
                 </div>
                 <div className="telemetry-row">
-                  <strong>Product Design</strong>
-                  <span>Research · Systems · Conversion</span>
+                  <strong>Design</strong>
+                  <span>UI/UX · Systems</span>
                 </div>
                 <div className="telemetry-row">
-                  <strong>Quality Gate</strong>
-                  <span>Peer Review · CI/CD · Core Web Vitals</span>
+                  <strong>Quality</strong>
+                  <span>CI/CD · Speed</span>
                 </div>
               </div>
             </aside>
           </div>
         </section>
 
-        {/* Infinite Marquee */}
+        {/* Stack Marquee */}
         <div className="marquee-wrap" aria-hidden="true">
           <div className="marquee-track">
             {[0, 1].map((dup) => (
@@ -152,38 +152,32 @@ export function AxiosDevsExperience() {
                 <span className="marquee-dot">✦</span>
                 <span>FLUTTER</span>
                 <span className="marquee-dot">✦</span>
-                <span>EDGE PERFORMANCE</span>
+                <span>UI/UX</span>
                 <span className="marquee-dot">✦</span>
                 <span>DESIGN SYSTEMS</span>
                 <span className="marquee-dot">✦</span>
                 <span>CORE WEB VITALS</span>
-                <span className="marquee-dot">✦</span>
-                <span>CONVERSION UX</span>
                 <span className="marquee-dot">✦</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* 02 / CAPABILITIES WITH FRAMER MOTION TABS */}
+        {/* 02 / SERVICES */}
         <section id="services" className="section">
           <div className="container">
             <div className="section-head gsap-reveal">
               <div>
-                <div className="eyebrow">01 / Capabilities</div>
+                <div className="eyebrow">01 / Services</div>
                 <h2 className="ds-h2">
-                  Built For Speed,{" "}
+                  What We{" "}
                   <span className="font-accent" style={{ color: "var(--ds-color-text-9)" }}>
-                    Clarity
-                  </span>{" "}
-                  &amp; Scale
+                    Build
+                  </span>
                 </h2>
-                <p className="section-sub">
-                  Every discipline at {STUDIO_CONTACT.brand} operates as one cohesive engineering and design unit—tailored for high-growth teams.
-                </p>
               </div>
 
-              <div className="tab-bar" role="tablist" aria-label="Filter studio capabilities">
+              <div className="tab-bar" role="tablist" aria-label="Filter services">
                 {FILTER_TABS.map((tab) => {
                   const isActive = activeFilter === tab.key;
                   return (
@@ -248,19 +242,16 @@ export function AxiosDevsExperience() {
           </div>
         </section>
 
-        {/* 03 / ARCHITECTURE DIAGRAM & BLUEPRINTS */}
+        {/* 03 / ARCHITECTURE & BLUEPRINTS */}
         <section id="architecture" className="section section-alt">
           <div className="container">
             <div className="section-head gsap-reveal">
               <div>
-                <div className="eyebrow">02 / Engineering Blueprints</div>
-                <h2 className="ds-h2">Production Standards In Detail</h2>
-                <p className="section-sub">
-                  Inspect how {STUDIO_CONTACT.brand} structures web platforms, mobile suites, and tokenized design systems before writing a single line of deployment config.
-                </p>
+                <div className="eyebrow">02 / Architecture</div>
+                <h2 className="ds-h2">How We Build</h2>
               </div>
               <a href="#contact" className="btn-pill">
-                Book Discovery Call →
+                Book Call →
               </a>
             </div>
 
@@ -273,7 +264,7 @@ export function AxiosDevsExperience() {
                   type="button"
                   className="showcase-card"
                   onClick={(e) => handleOpenSpec(bp, e.currentTarget)}
-                  aria-label={`Inspect ${bp.title} blueprint`}
+                  aria-label={`Inspect ${bp.title}`}
                 >
                   <div className="showcase-media">
                     <img
@@ -288,7 +279,7 @@ export function AxiosDevsExperience() {
                   <div className="showcase-body">
                     <h3 className="ds-h3">{bp.title}</h3>
                     <p>{bp.shortDesc}</p>
-                    <span className="showcase-link">Inspect Blueprint →</span>
+                    <span className="showcase-link">View Spec →</span>
                   </div>
                 </button>
               ))}
@@ -296,22 +287,18 @@ export function AxiosDevsExperience() {
           </div>
         </section>
 
-        {/* 04 / METHOD & SCROLLING STACK WALL */}
+        {/* 04 / METHOD */}
         <section id="method" className="section">
           <div className="container">
             <div className="section-head gsap-reveal">
               <div>
-                <div className="eyebrow">03 / Delivery Method</div>
+                <div className="eyebrow">03 / Method</div>
                 <h2 className="ds-h2">
                   How We{" "}
                   <span className="font-accent" style={{ color: "var(--ds-color-text-9)" }}>
                     Ship
-                  </span>{" "}
-                  Without Compromise
+                  </span>
                 </h2>
-                <p className="section-sub">
-                  {STUDIO_CONTACT.brand} takes on a limited number of partners per quarter so every build moves through disciplined engineering gates.
-                </p>
               </div>
             </div>
 
@@ -320,20 +307,16 @@ export function AxiosDevsExperience() {
                 <article className="method-card">
                   <div className="method-num">01</div>
                   <div>
-                    <h3 className="ds-h3">Strategy &amp; Architecture</h3>
-                    <p>
-                      We map system architecture, brand positioning, measurable product metrics, and a phased execution roadmap before production begins.
-                    </p>
+                    <h3 className="ds-h3">Strategy</h3>
+                    <p>System architecture, positioning, and a clear roadmap.</p>
                   </div>
                 </article>
 
                 <article className="method-card">
                   <div className="method-num">02</div>
                   <div>
-                    <h3 className="ds-h3">Design &amp; Engineering</h3>
-                    <p>
-                      Bespoke UI/UX design systems paired with clean, peer-reviewed codebases, automated testing suites, and continuous integration pipelines.
-                    </p>
+                    <h3 className="ds-h3">Design &amp; Build</h3>
+                    <p>Custom UI systems paired with peer-reviewed production code.</p>
                   </div>
                 </article>
 
@@ -341,14 +324,12 @@ export function AxiosDevsExperience() {
                   <div className="method-num">03</div>
                   <div>
                     <h3 className="ds-h3">Launch &amp; Grow</h3>
-                    <p>
-                      Edge deployment followed by real-user telemetry, performance monitoring, and rapid post-launch iteration to sustain conversion growth.
-                    </p>
+                    <p>Edge deployment, live metrics, and rapid iteration.</p>
                   </div>
                 </article>
               </div>
 
-              <div className="vertical-wall gsap-reveal" aria-label="AxiosDevs Engineering Pillars">
+              <div className="vertical-wall gsap-reveal" aria-label="Engineering Stack">
                 <div className="wall-col wall-col--up">
                   {[0, 1].map((dup) => (
                     <div key={dup} style={{ display: "contents" }} aria-hidden={dup === 1}>
@@ -379,30 +360,30 @@ export function AxiosDevsExperience() {
           </div>
         </section>
 
-        {/* 05 / PROJECT INQUIRY & DIRECT CONTACT */}
+        {/* 05 / CONTACT */}
         <section id="contact" className="section section-alt">
           <div className="container contact-grid">
             <div className="contact-info-card gsap-reveal">
               <div>
-                <div className="eyebrow">04 / Start A Project</div>
-                <h2 className="ds-h2">Build With {STUDIO_CONTACT.brand}</h2>
+                <div className="eyebrow">04 / Contact</div>
+                <h2 className="ds-h2">Start a Project</h2>
                 <p className="section-sub">
-                  We partner with a limited number of teams each quarter. Share your product scope and we will respond with a concrete architectural plan.
+                  Limited quarterly slots. Tell us what you&apos;re building.
                 </p>
               </div>
 
               <div className="contact-item">
-                <span>Direct Studio Email</span>
+                <span>Email</span>
                 <a href={`mailto:${STUDIO_CONTACT.email}`}>{STUDIO_CONTACT.email}</a>
               </div>
 
               <div className="contact-item">
-                <span>Phone / WhatsApp</span>
+                <span>Phone</span>
                 <a href={STUDIO_CONTACT.phoneHref}>{STUDIO_CONTACT.phone}</a>
               </div>
 
               <div className="contact-item">
-                <span>Studio Headquarters</span>
+                <span>Location</span>
                 <strong>{STUDIO_CONTACT.location}</strong>
               </div>
             </div>
@@ -433,35 +414,35 @@ export function AxiosDevsExperience() {
                 </span>
                 <span className="brand-name">{STUDIO_CONTACT.brand}</span>
               </a>
-              <p className="section-sub" style={{ maxWidth: "40ch" }}>
+              <p className="section-sub" style={{ maxWidth: "36ch" }}>
                 {STUDIO_CONTACT.tagline}
               </p>
             </div>
 
             <div className="footer-cols">
               <div>
-                <div className="footer-title">Navigation</div>
+                <div className="footer-title">Links</div>
                 <ul className="footer-list">
                   <li>
                     <a href="#hero">Home</a>
                   </li>
                   <li>
-                    <a href="#services">Capabilities</a>
+                    <a href="#services">Services</a>
                   </li>
                   <li>
-                    <a href="#architecture">Blueprints</a>
+                    <a href="#architecture">Work</a>
                   </li>
                   <li>
                     <a href="#method">Method</a>
                   </li>
                   <li>
-                    <a href="#contact">Start Project</a>
+                    <a href="#contact">Contact</a>
                   </li>
                 </ul>
               </div>
 
               <div>
-                <div className="footer-title">Studio Desk</div>
+                <div className="footer-title">Studio</div>
                 <ul className="footer-list">
                   <li>
                     <a href={`mailto:${STUDIO_CONTACT.email}`}>{STUDIO_CONTACT.email}</a>
@@ -480,8 +461,8 @@ export function AxiosDevsExperience() {
           </div>
 
           <div className="footer-bottom">
-            <span>© 2026 {STUDIO_CONTACT.brand}. All rights reserved.</span>
-            <span>Built with Next.js, GSAP ScrollTrigger, Three.js &amp; Motion.</span>
+            <span>© 2026 {STUDIO_CONTACT.brand}</span>
+            <span>{STUDIO_CONTACT.location}</span>
           </div>
         </div>
       </footer>
