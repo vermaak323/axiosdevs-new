@@ -6,7 +6,6 @@ export interface ServiceItem {
   category: Exclude<CategoryFilter, "all">;
   badge: string;
   badgeVariant: "live" | "soon";
-  featured?: boolean;
   title: string;
   desc: string;
   chips: string[];
@@ -50,7 +49,6 @@ export const SERVICES: ServiceItem[] = [
     category: "web",
     badge: "Core",
     badgeVariant: "live",
-    featured: true,
     title: "Web Development",
     desc: "Fast, scalable Next.js and TypeScript web apps built for Core Web Vitals.",
     chips: ["Next.js", "TypeScript", "Edge"],
@@ -92,8 +90,8 @@ export const BLUEPRINTS: BlueprintSpec[] = [
     id: "web",
     eyebrow: "01 // WEB",
     title: "Web Platforms",
-    img: "/assets/work-web-platform.png",
-    alt: "Dark obsidian web platform interface showing emerald green highlight cards and performance bar telemetry",
+    img: "/assets/work-web-platform.webp",
+    alt: "Light editorial web platform interface showing deep forest green highlight card, mint metrics, and performance bar chart",
     shortDesc: "Edge-rendered Next.js & TypeScript apps built for instant loads.",
     summary:
       "Bespoke web platforms using Next.js and strict TypeScript, tuned for sub-second LCP and zero template bloat.",
@@ -106,8 +104,8 @@ export const BLUEPRINTS: BlueprintSpec[] = [
     id: "mobile",
     eyebrow: "02 // MOBILE",
     title: "Mobile Suites",
-    img: "/assets/work-mobile-suite.png",
-    alt: "Dual obsidian and mint mobile application frames displaying live audio waveforms and emerald green CTAs",
+    img: "/assets/work-mobile-suite.webp",
+    alt: "Dual clean white mobile application frames displaying live audio waveforms, mint cards, and deep forest green CTAs",
     shortDesc: "React Native & Flutter apps with fluid 60fps native feel.",
     summary:
       "Unified iOS and Android builds with offline state sync, smooth gestures, and store-ready CI/CD.",
@@ -120,8 +118,8 @@ export const BLUEPRINTS: BlueprintSpec[] = [
     id: "design",
     eyebrow: "03 // DESIGN",
     title: "Design Systems",
-    img: "/assets/work-design-system.png",
-    alt: "Layered dark bento component system cards in obsidian black, emerald green, and high-contrast white",
+    img: "/assets/work-design-system.webp",
+    alt: "Layered light bento component system cards in crisp white, deep slate, soft mint, and forest green",
     shortDesc: "Tokenized UI libraries with crisp contrast and code parity.",
     summary:
       "Accessible component tokens and conversion-focused user flows bridging design and production code.",

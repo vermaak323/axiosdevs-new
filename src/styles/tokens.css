@@ -1,82 +1,47 @@
-/* AxiosDevs — Obsidian & Emerald Green Design System Tokens */
+/* AxiosDevs — Editorial Light & Deep Forest Green Design System Tokens */
 :root {
-  /* Core Colors */
-  --ds-color-text-1: #FFFFFF;
-  --ds-color-text-2: #D3D3D3;
-  --ds-color-text-3: #797979;
-  --ds-color-text-5: #FFFFFF;
-  --ds-color-text-7: #FFFFFF;
-  --ds-color-text-8: #9B9999;
-  --ds-color-text-9: #34D399;
-  --ds-color-text-11: #22C55E;
-  --ds-color-text-14: #FFFFFF;
+  /* Core Typography Colors */
+  --ds-color-text-1: #0F172A; /* Deep Slate — Primary Headings & Strong Text */
+  --ds-color-text-2: #475569; /* Slate 600 — Body Copy */
+  --ds-color-text-3: #64748B; /* Slate 500 — Input Placeholders (WCAG AA 4.76:1) */
+  --ds-color-text-5: #FFFFFF; /* Inverse Text on Forest Green */
+  --ds-color-text-8: #64748B; /* Slate 500 — Muted Labels & Eyebrows on #F8FAFC / #FFFFFF */
+  --ds-color-text-muted-alt: #526277; /* WCAG AA 5.68:1 on shaded #F1F5F9 sections */
+  --ds-color-text-9: #065F46; /* Deep Forest Green — Accent Text */
 
-  --ds-color-background-4: #000000;
-  --ds-color-background-10: #000000;
-  --ds-color-background-12: #EFFDF4;
-  --ds-color-background-15: #000000;
-  --ds-color-background-16: #000402;
-  --ds-surface-near-black: #020604;
+  /* Canvas & Surface Shades */
+  --ds-color-background: #F8FAFC; /* Main Off-White Canvas */
+  --ds-color-background-alt: #F1F5F9; /* Shaded Editorial Section Band */
+  --ds-surface-card: #FFFFFF; /* Pure White Elevated Card Surface */
+  --ds-surface-subtle: #F8FAFC; /* Subtle Nested Inset Surface */
 
-  --ds-color-accent: #22C55E;
-  --ds-color-accent-tint: rgba(34, 197, 94, 0.14);
-  --ds-color-success-tint: rgba(52, 211, 153, 0.32);
+  /* Brand Accent & Status Tokens */
+  --ds-color-accent: #065F46;
+  --ds-color-accent-hover: #047857;
+  --ds-color-accent-mid: #059669;
+  --ds-color-accent-tint: #ECFDF5;
+  --ds-color-accent-tint-strong: #D1FAE5;
 
-  --ds-color-border-6: #FFFFFF;
-  --ds-color-border-13: #3B5243;
-  --ds-border-warm-dark: #1F3026;
-  --ds-border-ember: #0E3A22;
-  --ds-border-charcoal: #222C26;
+  /* Crisp Borders */
+  --ds-border-default: #E2E8F0;
+  --ds-border-strong: #CBD5E1;
+  --ds-border-mint: #A7F3D0;
 
   /* Neutrals */
-  --color-white: #fff;
-  --color-black: #000;
-  --color-grey-50: #fafafa;
-  --color-grey-100: #f5f5f5;
-  --color-grey-200: #e5e5e5;
-  --color-grey-300: #d4d4d4;
-
-  /* Alpha Overlays */
-  --alpha-white-90: rgba(255, 255, 255, 0.9);
-  --alpha-white-70: rgba(255, 255, 255, 0.7);
-  --alpha-white-60: rgba(255, 255, 255, 0.6);
-  --alpha-white-40: rgba(255, 255, 255, 0.4);
-  --alpha-white-20: rgba(255, 255, 255, 0.2);
-  --alpha-black-20: rgba(0, 0, 0, 0.2);
-  --alpha-black-10: rgba(0, 0, 0, 0.1);
+  --color-white: #FFFFFF;
+  --color-grey-100: #F1F5F9;
 
   /* Typography */
   --ds-font-family-1: "Manrope", sans-serif;
   --ds-font-family-2: "Neue Machina", "Space Grotesk", sans-serif;
   --ds-font-family-accent: "Caveat Brush", cursive;
-
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
-  --text-7xl: 4.5rem;
-  --text-8xl: 6rem;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   /* Spacing Scale */
-  --ds-space-1: 0.5px;
-  --ds-space-2: 0.7px;
-  --ds-space-3: 1.5px;
-  --ds-space-4: 3px;
-  --ds-space-5: 4.5px;
   --ds-space-6: 6px;
-  --ds-space-7: 7.5px;
   --ds-space-8: 9px;
-  --ds-space-9: 10.5px;
   --ds-space-10: 12px;
-  --ds-space-11: 15px;
   --ds-space-12: 18px;
-  --spacing: 4px;
 
   /* Radii */
   --ds-radius-2: 6px;
@@ -87,31 +52,12 @@
   --ds-radius-3: 9999px;
 
   /* Shadows */
-  --ds-shadow-1:
-    rgba(255, 255, 255, 0.1) 0px 33.35px 67.61px 0px inset,
-    rgba(0, 0, 0, 0.05) 0px 3.61px 6.31px 0px,
-    rgba(0, 0, 0, 0.1) 0px 3.61px 3.61px 0px,
-    rgba(0, 0, 0, 0.05) 0px 3.61px 3.61px 0px;
-  --ds-shadow-2:
-    rgba(0, 0, 0, 0.05) 0px 4px 7px 0px,
-    rgba(0, 0, 0, 0.1) 0px 4px 4px 0px,
-    rgba(0, 0, 0, 0.05) 0px 4px 4px 0px,
-    rgb(22, 46, 32) 0px 1px 68.7px 0px inset;
-  --ds-shadow-3:
-    rgba(34, 197, 94, 0.28) 0px 10px 15px -3px,
-    rgba(34, 197, 94, 0.2) 0px 4px 6px -4px;
-
-  /* Emerald Gradients */
-  --ds-grad-ember-card: linear-gradient(96.76deg, rgb(21, 128, 61) 5.3%, rgb(5, 36, 18) 234.66%);
-  --ds-grad-accent-btn: linear-gradient(rgb(22, 163, 74) 18%, rgb(15, 108, 50) 100%);
-  --ds-grad-accent-glow: linear-gradient(in oklab, rgba(0, 0, 0, 0) 0%, rgb(34, 197, 94) 100%);
-  --ds-grad-accent-vivid: linear-gradient(to right in oklab, rgb(34, 197, 94) 0%, rgb(16, 185, 129) 100%);
-  --ds-grad-glass-top: linear-gradient(rgba(255, 255, 255, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
-  --ds-grad-dark-fade: linear-gradient(in oklab, rgb(102, 102, 102) 0%, rgb(0, 0, 0) 80%);
-  --ds-grad-obsidian-red: linear-gradient(rgb(1, 6, 3) 0%, rgb(4, 24, 13) 147.2%);
+  --ds-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ds-shadow-2: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --ds-shadow-hover: 0 14px 34px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(6, 95, 70, 0.06);
+  --ds-shadow-floating: 0 12px 32px -12px rgba(15, 23, 42, 0.14), 0 2px 6px -1px rgba(15, 23, 42, 0.05);
 
   /* Easing */
-  --ds-ease-1: ease;
   --ds-ease-2: cubic-bezier(0, 0, 0.2, 1);
   --ds-ease-3: linear;
   --ds-ease-4: cubic-bezier(0.4, 0, 0.2, 1);

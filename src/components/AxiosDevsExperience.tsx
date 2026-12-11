@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { PointerEvent as ReactPointerEvent, useState } from "react";
 import { MotionConfig, motion, AnimatePresence } from "framer-motion";
 import {
   BLUEPRINTS,
@@ -18,6 +18,42 @@ import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { SiteHeader } from "./SiteHeader";
 import { BlueprintDialog } from "./BlueprintDialog";
 import { ProjectInquiryForm } from "./ProjectInquiryForm";
+
+const SPARKLINE_HEIGHTS = [42, 68, 54, 88, 62, 95, 76, 90, 58, 84, 72, 92];
+
+function ServiceIcon({ id }: { id: string }) {
+  switch (id) {
+    case "svc-web":
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    case "svc-mobile":
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="7" y="2" width="10" height="20" rx="2" />
+          <line x1="12" y1="18" x2="12.01" y2="18" />
+        </svg>
+      );
+    case "svc-design":
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+          <polyline points="16 7 22 7 22 13" />
+        </svg>
+      );
+  }
+}
 
 export function AxiosDevsExperience() {
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>("all");
@@ -44,6 +80,13 @@ export function AxiosDevsExperience() {
     setSelectedScopes((prev) => (prev.includes(scopeValue) ? prev : [...prev, scopeValue]));
   };
 
+  const handleSpotlightMove = (event: ReactPointerEvent<HTMLElement>) => {
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScrollAndGsap />
@@ -56,8 +99,9 @@ export function AxiosDevsExperience() {
       <main id="main-content">
         {/* 01 / HERO */}
         <section id="hero" className="hero">
-          <ShaderWorldCanvas />
           <div className="hero-glow" aria-hidden="true" />
+          <div className="hero-ambient-orb" aria-hidden="true" />
+          <ShaderWorldCanvas />
 
           <div className="container hero-grid">
             <div>
@@ -67,11 +111,29 @@ export function AxiosDevsExperience() {
               </div>
 
               <h1 className="ds-h1 hero-h1">
-                We Craft Digital <span className="font-accent accent-word">Legacies.</span>
+                We Craft Digital{" "}
+                <span className="font-accent accent-word">
+                  Legacies.
+                  <svg
+                    className="accent-swoosh"
+                    viewBox="0 0 220 12"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 9.5C58 2.5 148 1.5 217 7.5"
+                      stroke="#065F46"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      opacity="0.38"
+                    />
+                  </svg>
+                </span>
               </h1>
 
               <p className="hero-subtitle">
-                {STUDIO_CONTACT.tagline} Bespoke web apps, mobile apps, and UI/UX.
+                {STUDIO_CONTACT.tagline} Bespoke web apps, mobile apps, and UI/UX systems engineered for speed.
               </p>
 
               <div className="hero-ctas">
@@ -86,9 +148,9 @@ export function AxiosDevsExperience() {
               <div className="hero-stats">
                 <div>
                   <div className="stat-val">
-                    85<span>%</span>
+                    100<span>%</span>
                   </div>
-                  <div className="stat-lbl">Retention</div>
+                  <div className="stat-lbl">IP Ownership</div>
                 </div>
                 <div>
                   <div className="stat-val">
@@ -105,16 +167,60 @@ export function AxiosDevsExperience() {
               </div>
             </div>
 
-            <aside className="telemetry-card gsap-hero-aside" aria-label="Studio Stack">
+            <aside
+              className="telemetry-card spotlight-card gsap-hero-aside"
+              aria-label="Studio Stack"
+              onPointerMove={handleSpotlightMove}
+            >
               <div className="telemetry-top">
                 <span>AXIOSDEVS // STACK</span>
                 <span className="telemetry-pill">ZERO TEMPLATES</span>
               </div>
 
-              <div className="waveform-box" aria-hidden="true">
-                {Array.from({ length: 10 }).map((_, idx) => (
-                  <span key={idx} className="wave-bar" />
-                ))}
+              <div className="telemetry-widget" aria-label="Live Engineering Telemetry">
+                <div className="telemetry-widget-grid">
+                  <div className="telemetry-metric">
+                    <span className="telemetry-metric-dot" aria-hidden="true" />
+                    <div className="telemetry-metric-text">
+                      <span className="telemetry-metric-key">Build:</span>
+                      <span className="telemetry-metric-val">Passing</span>
+                    </div>
+                  </div>
+                  <div className="telemetry-metric">
+                    <span className="telemetry-metric-dot" aria-hidden="true" />
+                    <div className="telemetry-metric-text">
+                      <span className="telemetry-metric-key">Lighthouse:</span>
+                      <span className="telemetry-metric-val">99</span>
+                    </div>
+                  </div>
+                  <div className="telemetry-metric">
+                    <span className="telemetry-metric-dot" aria-hidden="true" />
+                    <div className="telemetry-metric-text">
+                      <span className="telemetry-metric-key">Edge Latency:</span>
+                      <span className="telemetry-metric-val">28ms</span>
+                    </div>
+                  </div>
+                  <div className="telemetry-metric">
+                    <span className="telemetry-metric-dot" aria-hidden="true" />
+                    <div className="telemetry-metric-text">
+                      <span className="telemetry-metric-key">TypeScript:</span>
+                      <span className="telemetry-metric-val">Strict</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="telemetry-sparkline" aria-hidden="true">
+                  <span className="telemetry-spark-label">PERF // 99.98%</span>
+                  <div className="telemetry-spark-bars">
+                    {SPARKLINE_HEIGHTS.map((pct, idx) => (
+                      <span
+                        key={idx}
+                        className="telemetry-spark-bar"
+                        style={{ height: `${pct}%` }}
+                      />
+                    ))}
+                  </div>
+                </div>
               </div>
 
               <div className="telemetry-rows">
@@ -214,16 +320,22 @@ export function AxiosDevsExperience() {
                     exit={{ opacity: 0, scale: 0.97 }}
                     whileHover={{ y: -3 }}
                     transition={{ duration: 0.22 }}
-                    className={`service-card ${item.featured ? "service-card--featured" : ""}`}
+                    className="service-card spotlight-card"
+                    onPointerMove={handleSpotlightMove}
                   >
                     <div>
                       <div className="service-top">
-                        <span className="service-idx">{item.idx}</span>
+                        <div className="service-ident">
+                          <span className="service-icon">
+                            <ServiceIcon id={item.id} />
+                          </span>
+                          <span className="service-idx">{item.idx}</span>
+                        </div>
                         <span className={item.badgeVariant === "soon" ? "badge-soon" : "badge-live"}>
                           {item.badge}
                         </span>
                       </div>
-                      <h3 className="ds-h3" style={{ marginTop: 12 }}>
+                      <h3 className="ds-h3" style={{ marginTop: 14 }}>
                         {item.title}
                       </h3>
                       <p className="service-desc">{item.desc}</p>
@@ -262,8 +374,9 @@ export function AxiosDevsExperience() {
                 <button
                   key={bp.id}
                   type="button"
-                  className="showcase-card"
+                  className="showcase-card spotlight-card"
                   onClick={(e) => handleOpenSpec(bp, e.currentTarget)}
+                  onPointerMove={handleSpotlightMove}
                   aria-label={`Inspect ${bp.title}`}
                 >
                   <div className="showcase-media">
@@ -277,6 +390,7 @@ export function AxiosDevsExperience() {
                     />
                   </div>
                   <div className="showcase-body">
+                    <span className="showcase-tag">{bp.eyebrow}</span>
                     <h3 className="ds-h3">{bp.title}</h3>
                     <p>{bp.shortDesc}</p>
                     <span className="showcase-link">View Spec →</span>
@@ -304,7 +418,7 @@ export function AxiosDevsExperience() {
 
             <div className="method-layout">
               <div className="method-steps gsap-stagger-group">
-                <article className="method-card">
+                <article className="method-card spotlight-card" onPointerMove={handleSpotlightMove}>
                   <div className="method-num">01</div>
                   <div>
                     <h3 className="ds-h3">Strategy</h3>
@@ -312,7 +426,7 @@ export function AxiosDevsExperience() {
                   </div>
                 </article>
 
-                <article className="method-card">
+                <article className="method-card spotlight-card" onPointerMove={handleSpotlightMove}>
                   <div className="method-num">02</div>
                   <div>
                     <h3 className="ds-h3">Design &amp; Build</h3>
@@ -320,7 +434,7 @@ export function AxiosDevsExperience() {
                   </div>
                 </article>
 
-                <article className="method-card">
+                <article className="method-card spotlight-card" onPointerMove={handleSpotlightMove}>
                   <div className="method-num">03</div>
                   <div>
                     <h3 className="ds-h3">Launch &amp; Grow</h3>
@@ -364,6 +478,11 @@ export function AxiosDevsExperience() {
         <section id="contact" className="section section-alt">
           <div className="container contact-grid">
             <div className="contact-info-card gsap-reveal">
+              <div className="contact-sla-banner">
+                <span>Direct Principal Engineering</span>
+                <span className="contact-sla-tag">&lt; 24h SLA</span>
+              </div>
+
               <div>
                 <div className="eyebrow">04 / Contact</div>
                 <h2 className="ds-h2">Start a Project</h2>
@@ -462,7 +581,6 @@ export function AxiosDevsExperience() {
 
           <div className="footer-bottom">
             <span>© 2026 {STUDIO_CONTACT.brand}</span>
-            <span>{STUDIO_CONTACT.location}</span>
           </div>
         </div>
       </footer>

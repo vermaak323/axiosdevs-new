@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { STUDIO_CONTACT } from "@/data/studio";
 
 interface ProjectInquiryFormProps {
@@ -18,7 +18,8 @@ const SCOPES = [
   "Web Development",
   "Mobile Apps",
   "UI/UX Design",
-  "Digital Marketing Waitlist",
+  "Marketing",
+  "3D / Interactive",
 ] as const;
 
 const TIMELINES = ["4–6 Weeks", "2–3 Months", "Quarterly Retainer"] as const;
@@ -37,11 +38,22 @@ export function ProjectInquiryForm({
   const [projectBrief, setProjectBrief] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formStatus, setFormStatus] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [mailtoHref, setMailtoHref] = useState("");
   const [copied, setCopied] = useState(false);
 
   const orgRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const briefRef = useRef<HTMLTextAreaElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const validate = (): FieldErrors => {
     const nextErrors: FieldErrors = {};
@@ -65,21 +77,22 @@ export function ProjectInquiryForm({
 
   const buildBriefText = () =>
     [
-      `Organisation: ${orgName.trim()}`,
-      `Work Email: ${workEmail.trim()}`,
+      `Company: ${orgName.trim() || "Not specified"}`,
+      `Email: ${workEmail.trim() || "Not specified"}`,
       `Scope: ${selectedScopes.length ? selectedScopes.join(", ") : "General Consultation"}`,
-      `Target Timeline: ${timeline}`,
+      `Timeline: ${timeline}`,
       "",
       "Project Brief:",
-      projectBrief.trim(),
+      projectBrief.trim() || "Not specified",
     ].join("\n");
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
+      setMailtoHref("");
       setFormStatus("Please resolve the highlighted fields below.");
       focusFirstError(nextErrors);
       return;
@@ -87,31 +100,89 @@ export function ProjectInquiryForm({
 
     const subject = encodeURIComponent(`${STUDIO_CONTACT.brand} Project Inquiry — ${orgName.trim()}`);
     const body = encodeURIComponent(buildBriefText());
-    setFormStatus(`Opening your email client to send brief to ${STUDIO_CONTACT.email}.`);
-    window.location.href = `mailto:${STUDIO_CONTACT.email}?subject=${subject}&body=${body}`;
+    const fallbackMailto = `mailto:${STUDIO_CONTACT.email}?subject=${subject}&body=${body}`;
+    setMailtoHref(fallbackMailto);
+    setSubmitting(true);
+    setFormStatus("Submitting project brief...");
+
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orgName: orgName.trim(),
+          workEmail: workEmail.trim(),
+          selectedScopes,
+          timeline,
+          projectBrief: projectBrief.trim(),
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error("Inquiry endpoint returned non-OK status");
+      }
+
+      setFormStatus(
+        `Brief received for ${orgName.trim()}. We will reply to ${workEmail.trim()} within 1 business day.`
+      );
+    } catch {
+      setFormStatus(
+        `Could not reach inquiry endpoint — open your email client or copy your brief.`
+      );
+      window.location.href = fallbackMailto;
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCopyBrief = async () => {
-    const nextErrors = validate();
-    setErrors(nextErrors);
+    const formatted = [
+      `To: ${STUDIO_CONTACT.email}`,
+      `Subject: ${STUDIO_CONTACT.brand} Project Inquiry${orgName.trim() ? ` — ${orgName.trim()}` : ""}`,
+      "",
+      buildBriefText(),
+    ].join("\n");
 
-    if (Object.keys(nextErrors).length > 0) {
-      setFormStatus("Complete the highlighted fields before copying your brief.");
-      focusFirstError(nextErrors);
-      return;
-    }
-
-    const text = `To: ${STUDIO_CONTACT.email}\nSubject: ${STUDIO_CONTACT.brand} Project Inquiry — ${orgName.trim()}\n\n${buildBriefText()}`;
-    try {
-      await navigator.clipboard.writeText(text);
+    const triggerCopiedState = () => {
       setCopied(true);
       setFormStatus("Formatted project brief copied to clipboard.");
-      window.setTimeout(() => setCopied(false), 2600);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2400);
+    };
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(formatted);
+        triggerCopiedState();
+        return;
+      }
     } catch {
-      setFormStatus(
-        `Clipboard unavailable — click Dispatch Project Brief or email ${STUDIO_CONTACT.email}.`
-      );
+      // Fall through to execCommand fallback
     }
+
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = formatted;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      if (ok) {
+        triggerCopiedState();
+        return;
+      }
+    } catch {
+      // Ignore and show fallback message
+    }
+
+    setFormStatus(
+      `Clipboard unavailable — click Send Brief or email ${STUDIO_CONTACT.email}.`
+    );
   };
 
   return (
@@ -126,7 +197,7 @@ export function ProjectInquiryForm({
                 checked={selectedScopes.includes(scope)}
                 onChange={() => onToggleScope(scope)}
               />
-              <span>{scope === "Digital Marketing Waitlist" ? "Marketing" : scope}</span>
+              <span>{scope}</span>
             </label>
           ))}
         </div>
@@ -224,16 +295,21 @@ export function ProjectInquiryForm({
       </div>
 
       <div className="form-actions">
-        <button type="submit" className="btn-rect">
-          Send Brief →
+        <button type="submit" className="btn-rect" disabled={submitting}>
+          {submitting ? "Sending..." : "Send Brief →"}
         </button>
         <button type="button" className="btn-ghost" onClick={handleCopyBrief}>
-          {copied ? "Copied ✓" : "Copy Brief"}
+          {copied ? "Copied!" : "Copy Formatted Brief"}
         </button>
       </div>
 
       <p className="form-status" role="status" aria-live="polite">
         {formStatus}
+        {mailtoHref && (
+          <a href={mailtoHref} className="form-status-link">
+            Open in Email App →
+          </a>
+        )}
       </p>
     </form>
   );

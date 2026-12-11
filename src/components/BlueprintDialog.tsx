@@ -27,8 +27,10 @@ export function BlueprintDialog({
 
     if (spec && !dialog.open) {
       dialog.showModal();
+      window.dispatchEvent(new CustomEvent("axiosdevs:modal", { detail: { open: true } }));
     } else if (!spec && dialog.open) {
       dialog.close();
+      window.dispatchEvent(new CustomEvent("axiosdevs:modal", { detail: { open: false } }));
       returnFocusEl?.focus();
     }
   }, [spec, returnFocusEl]);

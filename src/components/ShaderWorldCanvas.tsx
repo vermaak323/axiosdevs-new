@@ -1,58 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import * as THREE from "three";
-
-const VERTEX_SHADER = `
-  varying vec2 vUv;
-  uniform float uTime;
-  uniform float uScroll;
-  uniform vec2 uMouse;
-
-  void main() {
-    vUv = uv;
-    vec3 pos = position;
-    float waveA = sin(pos.x * 1.45 + uTime * 0.7 + uScroll * 2.2) * 0.22;
-    float waveB = cos(pos.y * 1.8 - uTime * 0.55) * 0.16;
-    float mouseDist = distance(uv, uMouse);
-    float ripple = exp(-mouseDist * 4.5) * 0.28 * sin(uTime * 2.0 - mouseDist * 10.0);
-    pos.z += waveA + waveB + ripple;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-  }
-`;
-
-const FRAGMENT_SHADER = `
-  varying vec2 vUv;
-  uniform float uTime;
-  uniform float uScroll;
-  uniform vec2 uMouse;
-
-  void main() {
-    float gridX = abs(fract(vUv.x * 18.0) - 0.5);
-    float gridY = abs(fract(vUv.y * 12.0 + uScroll * 0.35) - 0.5);
-    float line = smoothstep(0.46, 0.495, max(gridX, gridY));
-
-    float band = sin(vUv.x * 6.0 + vUv.y * 4.0 - uTime * 0.65 + uScroll * 3.0) * 0.5 + 0.5;
-    float radial = 1.0 - smoothstep(0.0, 0.72, distance(vUv, vec2(0.55, 0.45)));
-    float pointerGlow = exp(-distance(vUv, uMouse) * 5.0) * 0.55;
-
-    vec3 obsidian = vec3(0.0, 0.012, 0.008);
-    vec3 emerald = vec3(0.16, 0.82, 0.44);
-    vec3 deepForest = vec3(0.03, 0.22, 0.12);
-
-    vec3 color = obsidian;
-    color += deepForest * band * radial * 0.9;
-    color += emerald * line * (0.14 + 0.28 * radial + pointerGlow);
-    color += emerald * pointerGlow * 0.28;
-
-    float vignette = smoothstep(0.95, 0.2, distance(vUv, vec2(0.5, 0.5)));
-    gl_FragColor = vec4(color * vignette, 0.92);
-  }
-`;
 
 /**
- * Interactive Three.js GLSL shader surface reactive to pointer and scroll.
- * Falls back gracefully when WebGL is unavailable or reduced motion is enabled.
+ * Lightweight high-DPI 2D canvas perspective grid reactive to pointer and scroll.
+ * Renders subtle cool grey (#E2E8F0) lines at ~45% opacity with smooth radial edge fade.
  */
 export function ShaderWorldCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -61,94 +13,143 @@ export function ShaderWorldCanvas() {
     const container = containerRef.current;
     if (!container) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const canvas = document.createElement("canvas");
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.display = "block";
+    container.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      container.removeChild(canvas);
       return;
     }
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-    } catch {
-      return;
-    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = container.clientWidth;
+    let height = Math.max(container.clientHeight, 1);
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      45,
-      container.clientWidth / Math.max(container.clientHeight, 1),
-      0.1,
-      100
-    );
-    camera.position.set(0, -0.35, 3.15);
-    camera.lookAt(0, 0, 0);
+    const pointer = { x: 0.55, y: 0.45 };
+    let scrollProgress = 0;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    container.appendChild(renderer.domElement);
-
-    const uniforms = {
-      uTime: { value: 0 },
-      uScroll: { value: 0 },
-      uMouse: { value: new THREE.Vector2(0.55, 0.45) },
+    const resize = () => {
+      width = container.clientWidth;
+      height = Math.max(container.clientHeight, 1);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const geometry = new THREE.PlaneGeometry(7.2, 4.6, 54, 36);
-    const material = new THREE.ShaderMaterial({
-      vertexShader: VERTEX_SHADER,
-      fragmentShader: FRAGMENT_SHADER,
-      uniforms,
-      transparent: true,
-    });
+    resize();
 
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.rotation.x = -0.32;
-    scene.add(mesh);
+    const cols = 18;
+    const rows = 12;
+
+    const projectPoint = (u: number, v: number, time: number) => {
+      // Subtle perspective tilt + gentle architectural wave
+      const nx = (u - 0.5) * 2;
+      const ny = (v - 0.5) * 2;
+      const depth = 1 + ny * 0.24;
+      const wave = reducedMotion
+        ? 0
+        : Math.sin(nx * 2.4 + time * 0.7 + scrollProgress * 2.2) * 5 +
+          Math.cos(ny * 2.8 - time * 0.55) * 4;
+
+      const dx = u - pointer.x;
+      const dy = v - pointer.y;
+      const dist = Math.hypot(dx, dy);
+      const ripple = reducedMotion ? 0 : Math.exp(-dist * 4.5) * 6 * Math.sin(time * 2 - dist * 10);
+
+      const px = width * 0.5 + (nx * width * 0.56) / depth;
+      const py = height * 0.52 + (ny * height * 0.54) / depth + wave + ripple;
+      return { x: px, y: py, dist };
+    };
+
+    const draw = (time: number) => {
+      ctx.clearRect(0, 0, width, height);
+
+      // Vertical perspective grid lines
+      for (let i = 0; i <= cols; i++) {
+        const u = i / cols;
+        ctx.beginPath();
+        for (let j = 0; j <= rows; j++) {
+          const v = j / rows;
+          const pt = projectPoint(u, v, time);
+          if (j === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        const edgeFade = 1 - Math.abs(u - 0.5) * 1.1;
+        const pointerProximity = Math.exp(-Math.abs(u - pointer.x) * 4.5) * 0.16;
+        const alpha = Math.max(0.08, Math.min(0.62, (0.45 + pointerProximity) * Math.max(0.25, edgeFade)));
+        ctx.strokeStyle = `rgba(226, 232, 240, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Horizontal perspective grid lines
+      const scrollShift = reducedMotion ? 0 : (scrollProgress * 0.35) % (1 / rows);
+      for (let j = 0; j <= rows; j++) {
+        const v = Math.min(1, Math.max(0, j / rows + scrollShift));
+        ctx.beginPath();
+        for (let i = 0; i <= cols; i++) {
+          const u = i / cols;
+          const pt = projectPoint(u, v, time);
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        const edgeFade = 1 - Math.abs(v - 0.5) * 1.1;
+        const pointerProximity = Math.exp(-Math.abs(v - pointer.y) * 4.5) * 0.16;
+        const alpha = Math.max(0.08, Math.min(0.62, (0.45 + pointerProximity) * Math.max(0.25, edgeFade)));
+        ctx.strokeStyle = `rgba(226, 232, 240, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    };
 
     const onPointerMove = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      uniforms.uMouse.value.x = (event.clientX - rect.left) / rect.width;
-      uniforms.uMouse.value.y = 1.0 - (event.clientY - rect.top) / rect.height;
+      pointer.x = (event.clientX - rect.left) / rect.width;
+      pointer.y = (event.clientY - rect.top) / rect.height;
     };
 
     const onScroll = () => {
       const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      uniforms.uScroll.value = window.scrollY / maxScroll;
+      scrollProgress = window.scrollY / maxScroll;
     };
 
     const onResize = () => {
-      if (!container) return;
-      const w = container.clientWidth;
-      const h = Math.max(container.clientHeight, 1);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      resize();
+      if (reducedMotion) draw(0);
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
 
     let frameId = 0;
-    const clock = new THREE.Clock();
+    const start = performance.now();
 
-    const renderLoop = () => {
-      uniforms.uTime.value = clock.getElapsedTime();
-      renderer.render(scene, camera);
-      frameId = window.requestAnimationFrame(renderLoop);
-    };
-    frameId = window.requestAnimationFrame(renderLoop);
+    if (reducedMotion) {
+      draw(0);
+    } else {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      const tick = (now: number) => {
+        draw((now - start) / 1000);
+        frameId = window.requestAnimationFrame(tick);
+      };
+      frameId = window.requestAnimationFrame(tick);
+    }
 
     return () => {
-      window.cancelAnimationFrame(frameId);
+      if (frameId) window.cancelAnimationFrame(frameId);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
+      if (canvas.parentNode === container) {
+        container.removeChild(canvas);
       }
     };
   }, []);

@@ -101,13 +101,24 @@ export function SmoothScrollAndGsap() {
         if (!dest) return;
 
         event.preventDefault();
-        lenis.scrollTo(dest, { offset: -76 });
+        lenis.scrollTo(dest, { offset: -94 });
+      };
+
+      const handleModalToggle = (event: Event) => {
+        const detail = (event as CustomEvent<{ open: boolean }>).detail;
+        if (detail?.open) {
+          lenis.stop();
+        } else {
+          lenis.start();
+        }
       };
 
       document.addEventListener("click", handleAnchorClick);
+      window.addEventListener("axiosdevs:modal", handleModalToggle);
 
       return () => {
         document.removeEventListener("click", handleAnchorClick);
+        window.removeEventListener("axiosdevs:modal", handleModalToggle);
         gsap.ticker.remove(tick);
         lenis.destroy();
         lenisRef.current = null;
